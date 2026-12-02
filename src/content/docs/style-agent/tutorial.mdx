@@ -85,13 +85,15 @@ Use `/css-to-class` to consolidate the class string from Step 1 into a single na
    }
    ```
 
+4. **Rewrite the element.** The HTML snippet is returned with the full `class="…"` attribute replaced by the single new class name — all other attributes (`data-*`, `id`, `aria-*`) are preserved unchanged:
+
    ```html
    <div class="card-row">...</div>
    ```
 
-4. **Name sanitisation.** The supplied name is converted to kebab-case with a 20-character maximum. If you omit the name, the skill auto-generates one from semantic tokens and asks you to confirm when the guess is ambiguous.
+5. **Name sanitisation.** The supplied name is converted to kebab-case with a 20-character maximum. If you omit the name, the skill auto-generates one from semantic tokens and asks you to confirm when the guess is ambiguous.
 
-5. **At-rule context is preserved.** If a token resolves inside an `@media`, `@supports`, or `@layer` block in your source CSS, the generated class keeps that wrapper as a nested block — the declaration will not silently stop working at its breakpoint.
+6. **At-rule context is preserved.** If a token resolves inside an `@media`, `@supports`, or `@layer` block in your source CSS, the generated class keeps that wrapper as a nested block — the declaration will not silently stop working at its breakpoint.
 
 </Steps>
 
